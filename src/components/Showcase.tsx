@@ -29,12 +29,12 @@ export default function Showcase() {
     <section
       ref={ref}
       id="showcase"
-      className="relative isolate overflow-hidden bg-lapis-deep px-5 py-16 md:px-10 md:py-20"
+      className="relative isolate overflow-hidden bg-lapis-deep px-5 py-20 md:px-10 md:py-28"
     >
       {/* ——— parallax Khorasani carving ——— */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <motion.div style={{ y: bgY, scale: bgScale }} className="absolute -inset-y-[12%] inset-x-0">
-          <img src={carving} alt="" aria-hidden="true" className="h-full w-full object-cover opacity-40" />
+          <img src={carving} alt="" aria-hidden="true" className="h-full w-full object-cover opacity-[0.12]" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-lapis-deep via-lapis-deep/75 to-lapis-deep" />
         <div className="absolute inset-0 bg-lapis-deep/35" />
@@ -47,7 +47,7 @@ export default function Showcase() {
         intro={t.focus.intro}
       />
 
-      <div className="grid gap-8 md:grid-cols-12">
+      <div className="grid gap-10 md:grid-cols-12">
         {/* ——— lead case study ——— */}
         <motion.article
           variants={rise(0)}
@@ -145,7 +145,7 @@ export default function Showcase() {
         </div>
       </div>
 
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/25 pt-5">
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-ink/25 pt-5">
         <Label className="text-ink/60">FULL ARCHIVE — 15 PROJECTS</Label>
         <a href="#work" className="text-ink/85 transition-colors duration-300 hover:text-firuzeh">
           <Label>{t.focus.archive} ↘</Label>

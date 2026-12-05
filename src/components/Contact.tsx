@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import contactStill from "@/assets/contact-still.jpg";
 import { useLang } from "@/lib/i18n";
-import { Label, SectionHead, starPath } from "@/lib/visuals";
+import { Label, SectionHead } from "@/lib/visuals";
+import CharacterScene from "./CharacterScene";
 
 const EMAIL = "mmdrzparhizkar@gmail.com";
 const PHONE = "+98 937 770 7519";
@@ -17,19 +17,19 @@ export default function Contact() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      /* clipboard unavailable — mailto still works */
+      /* clipboard unavailable */
     }
   };
 
   return (
-    <section id="contact" className="relative isolate overflow-hidden px-5 py-16 md:px-10 md:py-20">
-      {/* atmospheric turquoise lighting */}
+    <section id="contact" className="relative isolate overflow-hidden px-5 py-20 md:px-10 md:py-28">
+      {/* soft ambient glow */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(46% 40% at 78% 30%, rgba(32,184,176,0.16), transparent 70%), radial-gradient(40% 36% at 10% 90%, rgba(197,161,91,0.08), transparent 72%)",
+            "radial-gradient(55% 45% at 72% 20%, rgba(249,92,75,0.1), transparent 68%), radial-gradient(42% 38% at 12% 85%, rgba(249,92,75,0.06), transparent 70%)",
         }}
       />
 
@@ -40,15 +40,16 @@ export default function Contact() {
         intro={t.contact.intro}
       />
 
-      <div className="grid items-end gap-8 md:grid-cols-12">
+      <div className="grid items-center gap-10 md:grid-cols-12 md:gap-16">
+        {/* ——— contact info ——— */}
         <motion.div
           initial={{ opacity: 0, y: 34 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="md:col-span-7"
         >
-          <Label className="text-saffron">{t.contact.email}</Label>
+          <Label className="text-firuzeh">{t.contact.email}</Label>
           <button
             type="button"
             onClick={copy}
@@ -56,83 +57,86 @@ export default function Contact() {
             className="mt-3 block w-full cursor-pointer text-start"
           >
             <span
-              className="block text-[clamp(1.25rem,4.6vw,3rem)] font-black leading-tight text-ink transition-colors duration-300 hover:text-firuzeh"
+              className="display block text-[clamp(1.2rem,4vw,2.6rem)] leading-tight text-ink transition-colors duration-300 hover:text-firuzeh"
               style={{ overflowWrap: "anywhere" }}
             >
               <span dir="ltr">{EMAIL}</span>
             </span>
           </button>
           <span
-            className={`mt-2 inline-block font-mono text-[11px] tracking-[0.18em] transition-opacity duration-300 ${
-              copied ? "text-firuzeh" : "text-ink/60"
+            className={`mt-2 inline-block font-mono text-[11px] tracking-[0.18em] transition-colors duration-300 ${
+              copied ? "text-firuzeh" : "text-ink/50"
             }`}
           >
             {copied ? t.contact.copied : t.contact.copyHint}
           </span>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
             <a href="tel:+989377707519" className="group block">
-              <Label className="text-saffron">{t.contact.phone}</Label>
+              <Label className="text-firuzeh">{t.contact.phone}</Label>
               <div className="mt-2 text-lg font-bold text-ink transition-colors group-hover:text-firuzeh sm:text-xl">
                 <span dir="ltr">{PHONE}</span>
               </div>
             </a>
             <div>
-              <Label className="text-saffron">{t.contact.location}</Label>
+              <Label className="text-firuzeh">{t.contact.location}</Label>
               <div className="mt-2 text-lg font-bold text-ink sm:text-xl">{t.contact.city}</div>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap gap-3">
             <a
               href={`mailto:${EMAIL}`}
-              className="border border-firuzeh bg-firuzeh px-6 py-3 text-sm font-black text-[#06171a] transition-all duration-300 hover:bg-transparent hover:text-firuzeh"
+              className="mono-label inline-flex h-12 items-center rounded-full bg-ink px-6 text-paper no-underline transition-colors hover:bg-ink/80"
             >
               {t.contact.mailCta}
             </a>
             <a
               href="tel:+989377707519"
-              className="border border-ink/35 px-6 py-3 text-sm font-black text-ink transition-colors duration-300 hover:border-gold hover:text-gold"
+              className="dashed mono-label inline-flex h-12 items-center rounded-full px-6 text-ink no-underline transition-colors hover:bg-ink/5"
             >
               {t.contact.callCta}
             </a>
           </div>
         </motion.div>
 
-        <motion.figure
-          initial={{ opacity: 0, scale: 0.95 }}
+        {/* ——— 3D character (compact, head tracks mouse) ——— */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-          className="md:col-span-5"
+          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+          className="relative md:col-span-5"
         >
-          <div className="relative overflow-hidden ring-1 ring-gold/45">
-            <img
-              src={contactStill}
-              alt={t.contact.caption}
-              className="aspect-[4/3] w-full object-cover"
-            />
-            <svg
-              viewBox="0 0 400 400"
-              fill="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-16 -end-16 h-48 w-48 opacity-70"
-            >
-              <path d={starPath(200, 200, 190)} stroke="#c5a15b" strokeWidth="2" />
-              <path d={starPath(200, 200, 130)} stroke="#20b8b0" strokeWidth="2" />
-            </svg>
+          <div
+            className="dashed-soft relative mx-auto max-w-[280px] overflow-hidden rounded-[40px] bg-gradient-to-b from-slate-50/60 to-white/80 sm:max-w-[320px]"
+            style={{ aspectRatio: "3 / 4" }}
+          >
+            <CharacterScene compact />
+
+            {/* label */}
+            <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.18em] text-black/25">
+              ← سر را دنبال موس می‌کند →
+            </p>
           </div>
-          <figcaption className="mt-3 flex items-center justify-between">
-            <Label className="text-ink/60">{t.contact.caption}</Label>
-            <Label className="text-gold">◆</Label>
-          </figcaption>
-        </motion.figure>
+
+          {/* decorative ring */}
+          <svg
+            viewBox="0 0 200 200"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 -end-10 h-36 w-36 opacity-40"
+          >
+            <circle cx="100" cy="100" r="90" stroke="#f95c4b" strokeWidth="1.5" strokeDasharray="4 8" />
+            <circle cx="100" cy="100" r="62" stroke="#1d1d1f" strokeWidth="1" opacity="0.3" />
+          </svg>
+        </motion.div>
       </div>
 
-      <footer className="mt-12 flex flex-col gap-4 border-t border-ink/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <Label className="text-ink/65">{t.contact.rights}</Label>
-        <Label className="text-ink/65">{t.contact.stack}</Label>
-        <a href="#top" className="text-ink/85 transition-colors hover:text-firuzeh">
+      <footer className="mt-16 flex flex-col gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <Label className="text-ink/55">{t.contact.rights}</Label>
+        <Label className="text-ink/55">{t.contact.stack}</Label>
+        <a href="#top" className="text-ink/75 transition-colors hover:text-firuzeh">
           <Label>{t.contact.top} ↑</Label>
         </a>
       </footer>

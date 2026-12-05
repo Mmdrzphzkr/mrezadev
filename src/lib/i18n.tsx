@@ -17,6 +17,7 @@ const dict = {
       desc: "پورتفولیوی محمدرضا پرهیزکار، توسعه‌دهنده فول‌استک در مشهد؛ ۱۵ پروژه‌ی وب منتشرشده، رزومه، مهارت‌ها و نمونه‌کار.",
     },
     nav: {
+      home: "صفحه‌ی اصلی",
       work: "کارها",
       focus: "نمایشگاه",
       profile: "پروفایل",
@@ -27,8 +28,10 @@ const dict = {
     skip: "رفتن به پروژه‌ها",
     loading: "در حال بارگذاری",
     hero: {
-      eyebrow: "پورتفولیو — ۲۰۲۶ / مشهد، ایران",
+      eyebrow: "وضعیت",
       available: "در دسترس برای همکاری",
+      cta: "دیدن نمونه‌کارها",
+      ghost: "تماس با من",
       role: "توسعه‌دهنده‌ی فول‌استک",
       stack: "REACT · NEXT.JS · NODE.JS · PYTHON",
       quote:
@@ -151,6 +154,7 @@ const dict = {
       desc: "Portfolio of Mohammad Reza Parhizkar, a full-stack developer based in Mashhad, Iran — 15 shipped web projects, résumé, skills and case studies.",
     },
     nav: {
+      home: "Home",
       work: "Work",
       focus: "Focus",
       profile: "Profile",
@@ -161,8 +165,10 @@ const dict = {
     skip: "Skip to projects",
     loading: "Loading",
     hero: {
-      eyebrow: "PORTFOLIO — 2026 / MASHHAD, IRAN",
+      eyebrow: "STATUS",
       available: "Available for work",
+      cta: "See the work",
+      ghost: "Get in touch",
       role: "Full-Stack Developer",
       stack: "REACT · NEXT.JS · NODE.JS · PYTHON",
       quote:

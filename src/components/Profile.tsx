@@ -73,7 +73,7 @@ export default function Profile() {
   return (
     <>
       {/* ——————————————— profile ——————————————— */}
-      <section id="profile" className="px-5 py-16 md:px-10 md:py-20">
+      <section id="profile" className="px-5 py-20 md:px-10 md:py-28">
         <SectionHead
           code={t.profile.code}
           label={t.profile.label}
@@ -87,7 +87,7 @@ export default function Profile() {
           whileInView={{ clipPath: "inset(0 0 0% 0)" }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mb-10 overflow-hidden ring-1 ring-ink/20"
+          className="relative mb-14 overflow-hidden ring-1 ring-ink/20"
         >
           <div className="h-[34vh] min-h-[240px] overflow-hidden md:h-[46vh]">
             <motion.img
@@ -166,7 +166,7 @@ export default function Profile() {
       <Divider />
 
       {/* ——————————————— experience ——————————————— */}
-      <section id="experience" className="px-5 py-16 md:px-10 md:py-20">
+      <section id="experience" className="px-5 py-20 md:px-10 md:py-28">
         <SectionHead
           code={t.experience.code}
           label={t.experience.label}
@@ -174,14 +174,14 @@ export default function Profile() {
           intro={t.experience.intro}
         />
 
-        <div className="grid gap-8 md:grid-cols-[11rem_1fr] md:gap-12">
+        <div className="grid gap-12 md:grid-cols-[11rem_1fr] md:gap-14">
           <div className="md:sticky md:top-28 md:self-start">
             <Label className="text-saffron">{t.experience.history}</Label>
             <div className="mt-2 text-base font-black text-ink">{t.experience.period}</div>
             <div className="mt-3 h-px w-14 bg-firuzeh" />
           </div>
 
-          <div className="grid gap-9">
+          <div className="grid gap-12">
             {experiences.map((exp) => (
               <motion.article
                 key={exp.company}
@@ -225,7 +225,7 @@ export default function Profile() {
       <Divider />
 
       {/* ——————————————— lab / academic ——————————————— */}
-      <section id="lab" className="px-5 py-16 md:px-10 md:py-20">
+      <section id="lab" className="px-5 py-20 md:px-10 md:py-28">
         <SectionHead
           code={t.lab.code}
           label={t.lab.label}

@@ -40,7 +40,7 @@ export default function Cursor() {
         <motion.div
           animate={{
             scale: hot ? 1.9 : 1,
-            borderColor: hot ? "rgba(32,184,176,0.95)" : "rgba(245,240,230,0.5)",
+            borderColor: hot ? "rgba(249,92,75,0.95)" : "rgba(29,29,31,0.32)",
           }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="rounded-full border"
@@ -49,7 +49,7 @@ export default function Cursor() {
             height: 30,
             marginLeft: -15,
             marginTop: -15,
-            borderColor: "rgba(245,240,230,0.5)",
+            borderColor: "rgba(29,29,31,0.32)",
           }}
         />
     </motion.div>

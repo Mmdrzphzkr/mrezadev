@@ -1,198 +1,146 @@
 import { motion } from "framer-motion";
-import atmosphere from "@/assets/hero-atmosphere.jpg";
-import Gem from "./Gem";
+import CharacterScene from "./CharacterScene";
 import { useLang } from "@/lib/i18n";
-import { Label, GirihField, starPath } from "@/lib/visuals";
-
-const line = {
-  hidden: { y: "112%" },
-  show: (i: number) => ({
-    y: "0%",
-    transition: { duration: 1.05, delay: 0.62 + i * 0.13, ease: [0.16, 1, 0.3, 1] as const },
-  }),
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 26 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, delay: 0.85 + i * 0.09, ease: [0.16, 1, 0.3, 1] as const },
-  }),
-};
-
-function Rosette() {
-  return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div className="absolute -inset-[7%]">
-        <svg viewBox="0 0 400 400" fill="none" className="spin-slow h-full w-full opacity-35">
-          <circle cx="200" cy="200" r="194" stroke="#20b8b0" strokeWidth="0.7" opacity="0.55" />
-          <circle cx="200" cy="200" r="178" stroke="#f5f0e6" strokeWidth="0.5" strokeDasharray="1 9" opacity="0.35" />
-        </svg>
-      </div>
-      <div className="absolute inset-[16%]">
-        <svg viewBox="0 0 400 400" fill="none" className="spin-slow-rev h-full w-full opacity-45">
-          <circle cx="200" cy="200" r="150" stroke="#c5a15b" strokeWidth="0.8" strokeDasharray="2 12" />
-          <path d={starPath(200, 200, 82, 4, 0.5)} stroke="#c5a15b" strokeWidth="0.7" opacity="0.48" />
-        </svg>
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   const { t, lang } = useLang();
-  const h1Size =
+
+  const words: string[] =
     lang === "fa"
-      ? "text-[clamp(2.6rem,8vw,7rem)]"
-      : "text-[clamp(2rem,5.4vw,4.8rem)]";
+      ? [
+          "محمدرضا",
+          "پرهیزکار؛",
+          "توسعه‌دهنده‌ی",
+          "فول‌استکام",
+          "و",
+          "ایده",
+          "را",
+          "از",
+          "اولین",
+          "اسکچ",
+          "تا",
+          "محصول",
+          "آنلاین",
+          "می‌برم.",
+        ]
+      : [
+          "Mohammad",
+          "Reza",
+          "Parhizkar;",
+          "I",
+          "take",
+          "an",
+          "idea",
+          "from",
+          "the",
+          "first",
+          "sketch",
+          "to",
+          "a",
+          "live",
+          "product.",
+        ];
+  const quietFrom = lang === "fa" ? 2 : 3;
 
   return (
-    <section
-      id="top"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-5 pb-6 pt-20 md:px-10 md:pt-20"
-    >
-      {/* ——— atmospheric plate ——— */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <img
-          src={atmosphere}
-          alt=""
-          aria-hidden="true"
-          className="h-full w-full object-cover opacity-75"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-paper via-paper/50 to-paper" />
-        <GirihField id="hero-field" className="absolute inset-0" opacity={0.025} />
-      </div>
+    <section id="top" className="w-full">
+      <div className="shell flex flex-col" style={{ minHeight: "clamp(32rem, 80vh, 44rem)" }}>
+        <div className="grid flex-1 items-center gap-y-12 py-9 md:grid-cols-[minmax(0,1fr)_minmax(17rem,28rem)] md:gap-x-[clamp(2.5rem,6vw,6rem)] md:py-12">
+          {/* ——— lead ——— */}
+          <div className="min-w-0">
+            <div className="dashed mb-[clamp(2.1rem,3.6vw,2.9rem)] inline-flex min-h-[34px] max-w-full items-center gap-2 rounded-full py-1 pe-[0.95rem] ps-3 text-[0.78rem] font-medium">
+              <span
+                className="pulse-dot h-2 w-2 shrink-0 rounded-full"
+                style={{ background: "radial-gradient(circle at 35% 30%,#ffb8a8,#f95c4b 70%)" }}
+                aria-hidden="true"
+              />
+              <span className="text-sepia">{t.hero.eyebrow}</span>
+              <span className="hidden h-px w-6 bg-ink/20 sm:block" aria-hidden="true" />
+              <span>{t.hero.available}</span>
+            </div>
 
-      {/* ——— eyebrow ——— */}
-      <motion.div
-        custom={0}
-        variants={fadeUp}
-        initial="hidden"
-        animate="show"
-        className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/20 pb-3"
-      >
-        <Label className="text-sepia">{t.hero.eyebrow}</Label>
-        <span className="flex items-center gap-2.5">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-firuzeh opacity-70" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-firuzeh" />
-          </span>
-          <Label className="text-ink/80">{t.hero.available}</Label>
-        </span>
-      </motion.div>
-
-      {/* ——— signature row: type ∕ gemstone ——— */}
-      <div className="relative flex flex-col-reverse items-center gap-3 py-5 md:flex-row md:justify-between md:gap-0 md:py-4">
-        <div className="relative z-10 w-full md:w-[54%]">
-          <h1>
-            <span className="block overflow-hidden pb-[0.06em]">
-              <motion.span
-                custom={0}
-                variants={line}
-                initial="hidden"
-                animate="show"
-                className={`block font-black leading-[0.98] tracking-tight text-ink ${h1Size}`}
+            <h1 className="display max-w-[23ch] text-[clamp(1.75rem,3.35vw,3.05rem)] text-ink">
+              {words.map((w, i) => (
+                <span
+                  key={`${w}-${i}`}
+                  className={`rise-in inline-block ${i >= quietFrom ? "text-ink/40" : ""}`}
+                  style={{ animationDelay: `${i * 32 + 80}ms` }}
+                >
+                  {w}
+                  {i < words.length - 1 ? "\u00A0" : ""}
+                </span>
+              ))}
+              <span
+                aria-hidden="true"
+                className="ms-1 inline-block h-[1.15em] w-[1.15em] rounded-full bg-firuzeh align-baseline"
+                style={{ verticalAlign: "-0.2em" }}
               >
-                {lang === "fa" ? "محمدرضا" : "Mohammad Reza"}
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden pb-[0.12em]">
-              <motion.span
-                custom={1}
-                variants={line}
-                initial="hidden"
-                animate="show"
-                className={`girih-text block font-black leading-[1.08] ${h1Size}`}
+                <svg viewBox="0 0 24 24" className="h-full w-full p-[22%]">
+                  <path
+                    d="M12 2.6 L14.6 9.4 L21.4 12 L14.6 14.6 L12 21.4 L9.4 14.6 L2.6 12 L9.4 9.4 Z"
+                    fill="#fff"
+                  />
+                </svg>
+              </span>
+            </h1>
+
+            <div className="mt-[clamp(1.9rem,3.4vw,2.6rem)] flex flex-wrap items-center gap-3">
+              <a
+                href="#work"
+                className="mono-label group inline-flex h-[54px] items-center gap-[0.7rem] rounded-full bg-ink px-6 text-paper transition-colors duration-200 hover:bg-ink/85"
               >
-                {lang === "fa" ? "پرهیزکار" : "Parhizkar"}
-              </motion.span>
-            </span>
-          </h1>
+                {t.hero.cta}
+                <span className="nudge text-firuzeh">●</span>
+              </a>
+              <a
+                href="#contact"
+                className="dashed group inline-flex h-[54px] items-center gap-2 rounded-full px-[1.4rem] text-[0.9rem] font-medium text-ink transition-colors duration-200 hover:bg-ink/5"
+              >
+                {t.hero.ghost}
+                <span className="nudge text-firuzeh">↗</span>
+              </a>
+            </div>
+          </div>
 
-          <motion.p
-            custom={2}
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            className={`mt-3 text-sepia ${
-              lang === "fa"
-                ? "font-mono text-[11px] uppercase tracking-[0.34em] sm:text-xs"
-                : "text-lg font-bold tracking-wide sm:text-xl"
-            }`}
-          >
-            {lang === "fa" ? "Mohammad Reza Parhizkar" : "محمدرضا پرهیزکار"}
-          </motion.p>
-
+          {/* ——— stage / tray ——— */}
           <motion.div
-            custom={3}
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="relative grid min-w-0 justify-items-start md:justify-items-end"
           >
-            <span className="text-xl font-black text-firuzeh sm:text-3xl">{t.hero.role}</span>
-            <span className="hidden h-px w-20 bg-gold sm:block" />
-            <Label className="text-sepia">{t.hero.stack}</Label>
+            <div className="dashed-soft relative w-full max-w-[28rem] overflow-hidden rounded-[50px] bg-gradient-to-b from-slate-50/60 to-white/80 p-2 sm:p-3">
+              <div className="h-[340px] w-full sm:h-[380px] md:h-[460px]">
+                <CharacterScene />
+              </div>
+              {/* mouse hint */}
+              <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.18em] text-black/25">
+                ← سر را دنبال موس می‌کند →
+              </p>
+            </div>
           </motion.div>
-
-          <motion.p
-            custom={4}
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            className={`mt-4 max-w-2xl leading-8 text-sepia ${
-              lang === "en"
-                ? "font-serif text-[clamp(1.05rem,2vw,1.5rem)] italic"
-                : "text-[clamp(0.95rem,1.7vw,1.15rem)]"
-            }`}
-          >
-            {t.hero.quote}
-          </motion.p>
         </div>
 
-        {/* ——— the Nishapur stone ——— */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.86 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative h-[330px] w-full max-w-[460px] shrink-0 sm:h-[390px] md:-ms-6 md:h-[400px] md:w-[48%] md:max-w-none"
-        >
-          <Rosette />
-          <Gem />
-          <div className="pointer-events-none absolute inset-x-0 bottom-5 flex items-center justify-between px-3 sm:px-7">
-            <Label className="text-ink/55">NISHAPUR · 01</Label>
-            <span className="h-px w-12 bg-gradient-to-l from-gold/70 to-transparent" />
-            <Label className="text-ink/55">TURQUOISE</Label>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* ——— ledger ——— */}
-      <motion.div
-        custom={5}
-        variants={fadeUp}
-        initial="hidden"
-        animate="show"
-        className="mt-auto grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/20 pt-4 md:grid-cols-4"
-      >
-        {t.hero.stats.map((s, i) => (
-          <div
-            key={s.label}
-            className={i < t.hero.stats.length - 1 ? "md:border-e md:border-ink/15 md:pe-6" : "md:pe-6"}
+        {/* ——— meta ——— */}
+        <div className="flex flex-wrap items-end gap-x-[clamp(1.75rem,4vw,3.5rem)] gap-y-5 border-t border-dashed border-ink/30 pt-[clamp(1rem,2vw,1.4rem)]">
+          {t.hero.stats.map((s) => (
+            <p key={s.label} className="m-0 flex items-baseline gap-[0.45rem]">
+              <b className="num text-[clamp(1.5rem,2.3vw,2rem)] font-light leading-none text-ink">
+                {s.big[lang]}
+              </b>
+              <small className="text-[0.76rem] font-semibold tracking-normal text-sepia">
+                {s.sub[lang]}
+              </small>
+            </p>
+          ))}
+          <a
+            href="mailto:mmdrzparhizkar@gmail.com"
+            className="ms-auto inline-flex items-center gap-2 text-[0.82rem] font-medium text-ink transition-colors hover:text-firuzeh [overflow-wrap:anywhere]"
           >
-            <Label className="text-saffron">{s.label}</Label>
-            <div className="mt-1.5 truncate text-lg font-black text-ink sm:text-2xl">
-              {s.big[lang]}
-            </div>
-            <div className="mt-1 text-[13px] leading-6 text-sepia">{s.sub[lang]}</div>
-          </div>
-        ))}
-      </motion.div>
-
-      <div className="mt-4 flex items-center justify-between">
-        <Label className="text-ink/55">{t.hero.scroll} ↓</Label>
-        <Label className="text-ink/55">{t.hero.works}</Label>
+            <span dir="ltr">mmdrzparhizkar@gmail.com</span>
+            <span className="text-firuzeh">↗</span>
+          </a>
+        </div>
       </div>
     </section>
   );
