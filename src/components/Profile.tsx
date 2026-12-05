@@ -2,9 +2,10 @@ import { useRef } from "react";
 import type { ReactNode } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import stone from "@/assets/stone-macro.jpg";
-import { experiences, labs, skillGroups } from "@/data";
+import { experiences, labs } from "@/data";
 import { useLang } from "@/lib/i18n";
 import { Label, SectionHead, Divider } from "@/lib/visuals";
+import SkillMap from "./SkillMap";
 
 const rise = {
   hidden: { opacity: 0, y: 36 },
@@ -73,7 +74,7 @@ export default function Profile() {
   return (
     <>
       {/* ——————————————— profile ——————————————— */}
-      <section id="profile" className="px-5 py-20 md:px-10 md:py-28">
+      <section id="profile" className="px-5 py-12 md:px-10 md:py-16">
         <SectionHead
           code={t.profile.code}
           label={t.profile.label}
@@ -87,7 +88,7 @@ export default function Profile() {
           whileInView={{ clipPath: "inset(0 0 0% 0)" }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mb-14 overflow-hidden ring-1 ring-ink/20"
+          className="relative mb-10 overflow-hidden ring-1 ring-ink/20"
         >
           <div className="h-[34vh] min-h-[240px] overflow-hidden md:h-[46vh]">
             <motion.img
@@ -117,30 +118,11 @@ export default function Profile() {
             </p>
           </Block>
 
-          <Block label={t.profile.blocks.skills.label} code={t.profile.blocks.skills.code}>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {skillGroups.map((g) => (
-                <div key={g.code}>
-                  <div className="flex items-baseline justify-between gap-3 border-b-2 border-ink/70 pb-2">
-                    <span className="text-base font-black text-ink">{g.title[lang]}</span>
-                    <Label className="text-sepia">{g.code}</Label>
-                  </div>
-                  <ul className="mt-1">
-                    {g.items.map((it) => (
-                      <li
-                        key={it}
-                        dir="ltr"
-                        className="flex items-center justify-between gap-3 border-b border-ink/15 py-2.5 text-start"
-                      >
-                        <span className="font-mono text-[12.5px] text-ink/90">{it}</span>
-                        <span className="h-px w-5 shrink-0 bg-firuzeh/70" />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </Block>
+          <SkillMap
+            lang={lang}
+            title={t.profile.blocks.skills.label}
+            code={t.profile.blocks.skills.code}
+          />
 
           <Block label={t.profile.blocks.education.label} code={t.profile.blocks.education.code}>
             <div className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
@@ -166,7 +148,7 @@ export default function Profile() {
       <Divider />
 
       {/* ——————————————— experience ——————————————— */}
-      <section id="experience" className="px-5 py-20 md:px-10 md:py-28">
+      <section id="experience" className="px-5 py-12 md:px-10 md:py-16">
         <SectionHead
           code={t.experience.code}
           label={t.experience.label}
@@ -181,7 +163,7 @@ export default function Profile() {
             <div className="mt-3 h-px w-14 bg-firuzeh" />
           </div>
 
-          <div className="grid gap-12">
+          <div className="grid gap-9">
             {experiences.map((exp) => (
               <motion.article
                 key={exp.company}
@@ -225,7 +207,7 @@ export default function Profile() {
       <Divider />
 
       {/* ——————————————— lab / academic ——————————————— */}
-      <section id="lab" className="px-5 py-20 md:px-10 md:py-28">
+      <section id="lab" className="px-5 py-12 md:px-10 md:py-16">
         <SectionHead
           code={t.lab.code}
           label={t.lab.label}

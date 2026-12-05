@@ -285,7 +285,7 @@ export function SectionHead({
   dark?: boolean;
 }) {
   return (
-    <header className="mb-9 md:mb-12">
+    <header className="mb-8 md:mb-10">
       <div className="flex items-center gap-4 border-b border-ink/12 pb-3">
         <span className="h-1.5 w-1.5 rotate-45 bg-firuzeh" aria-hidden="true" />
         <Label className="text-firuzeh">{code}</Label>
@@ -294,7 +294,7 @@ export function SectionHead({
           ◆
         </span>
       </div>
-      <div className="mt-6 grid gap-5 md:grid-cols-12">
+      <div className="mt-5 grid gap-4 md:grid-cols-12">
         <h2 className="display m-0 text-[clamp(1.75rem,5vw,3.4rem)] leading-[1.08] text-ink md:col-span-7">
           {title}
         </h2>

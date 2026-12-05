@@ -23,6 +23,9 @@ export const faNum = (v: number | string) =>
 
 export const pad2 = (n: number) => (n < 10 ? `0${n}` : `${n}`);
 
+export const projectScreenshot = (project: Project) =>
+  `/project-screens/${project.slug.replace(/\.vercel\.app$/, "")}.webp`;
+
 export const projects: Project[] = [
   {
     n: 1,

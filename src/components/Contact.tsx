@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import portrait from "@/assets/avatar-front.jpg";
 import { useLang } from "@/lib/i18n";
 import { Label, SectionHead } from "@/lib/visuals";
-import CharacterScene from "./CharacterScene";
 
 const EMAIL = "mmdrzparhizkar@gmail.com";
 const PHONE = "+98 937 770 7519";
 
 export default function Contact() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -22,7 +22,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative isolate overflow-hidden px-5 py-20 md:px-10 md:py-28">
+    <section id="contact" className="relative isolate overflow-hidden px-5 py-12 md:px-10 md:py-16">
       {/* soft ambient glow */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
@@ -40,7 +40,7 @@ export default function Contact() {
         intro={t.contact.intro}
       />
 
-      <div className="grid items-center gap-10 md:grid-cols-12 md:gap-16">
+      <div className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
         {/* ——— contact info ——— */}
         <motion.div
           initial={{ opacity: 0, y: 34 }}
@@ -57,14 +57,14 @@ export default function Contact() {
             className="mt-3 block w-full cursor-pointer text-start"
           >
             <span
-              className="display block text-[clamp(1.2rem,4vw,2.6rem)] leading-tight text-ink transition-colors duration-300 hover:text-firuzeh"
+              className="display block text-[clamp(1.15rem,3.3vw,2.2rem)] leading-tight text-ink transition-colors duration-300 hover:text-firuzeh"
               style={{ overflowWrap: "anywhere" }}
             >
               <span dir="ltr">{EMAIL}</span>
             </span>
           </button>
           <span
-            className={`mt-2 inline-block font-mono text-[11px] tracking-[0.18em] transition-colors duration-300 ${
+            className={`mono-label mt-2 inline-block text-[11px] transition-colors duration-300 ${
               copied ? "text-firuzeh" : "text-ink/50"
             }`}
           >
@@ -100,7 +100,7 @@ export default function Contact() {
           </div>
         </motion.div>
 
-        {/* ——— 3D character (compact, head tracks mouse) ——— */}
+        {/* ——— illustrated contact card ——— */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -109,15 +109,64 @@ export default function Contact() {
           className="relative md:col-span-5"
         >
           <div
-            className="dashed-soft relative mx-auto max-w-[280px] overflow-hidden rounded-[40px] bg-gradient-to-b from-slate-50/60 to-white/80 sm:max-w-[320px]"
+            className="relative mx-auto max-w-[280px] overflow-hidden rounded-[34px] border border-white/10 bg-[#111c31] text-white shadow-[0_28px_80px_rgba(17,28,49,0.22)] sm:max-w-[320px]"
             style={{ aspectRatio: "3 / 4" }}
           >
-            <CharacterScene compact />
+            <img
+              src="/images/lapis-band.jpg"
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover opacity-45"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#111c31]/30 via-[#111c31]/45 to-[#111c31]" />
+            <div className="relative flex h-full flex-col items-center px-6 py-7 text-center sm:px-8 sm:py-9">
+              <div className="flex w-full items-center justify-between">
+                <span className="mono-label text-[9px] text-white/60">MRP · 2026</span>
+                <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#69d6a5]" />
+                  <span className="mono-label text-[8px] text-white/80">
+                    {lang === "fa" ? "آماده‌ی همکاری" : "AVAILABLE"}
+                  </span>
+                </span>
+              </div>
 
-            {/* label */}
-            <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.18em] text-black/25">
-              ← سر را دنبال موس می‌کند →
-            </p>
+              <motion.div
+                whileHover={{ y: -5, rotate: 2 }}
+                transition={{ type: "spring", stiffness: 240, damping: 18 }}
+                className="mt-8 h-28 w-28 overflow-hidden rounded-[30px] border-4 border-white/90 bg-white shadow-[0_18px_38px_rgba(0,0,0,0.3)] sm:mt-10 sm:h-32 sm:w-32"
+              >
+                <img
+                  src={portrait}
+                  alt=""
+                  className="h-full w-full scale-110 object-cover object-top"
+                />
+              </motion.div>
+
+              <h3 className="mt-5 text-xl font-bold tracking-tight text-white sm:text-2xl">
+                {lang === "fa" ? "محمدرضا پرهیزکار" : "Mohammad Reza Parhizkar"}
+              </h3>
+              <p className="mt-1 text-sm text-white/65">
+                {lang === "fa" ? "توسعه‌دهنده‌ی فول‌استک" : "Full-Stack Developer"}
+              </p>
+
+              <div className="mt-auto grid w-full grid-cols-2 gap-2 pt-6">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.08] px-3 py-3 text-start backdrop-blur-sm">
+                  <span className="mono-label text-[8px] text-white/45">
+                    {lang === "fa" ? "پروژه‌های آنلاین" : "LIVE PROJECTS"}
+                  </span>
+                  <span className="mt-1 block text-lg font-semibold text-white">
+                    {lang === "fa" ? "۱۵" : "15"}
+                  </span>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.08] px-3 py-3 text-start backdrop-blur-sm">
+                  <span className="mono-label text-[8px] text-white/45">
+                    {lang === "fa" ? "پایگاه" : "BASED IN"}
+                  </span>
+                  <span className="mt-1 block text-sm font-semibold text-white">
+                    {lang === "fa" ? "مشهد، ایران" : "Mashhad, Iran"}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* decorative ring */}
@@ -133,7 +182,7 @@ export default function Contact() {
         </motion.div>
       </div>
 
-      <footer className="mt-16 flex flex-col gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-12 flex flex-col gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <Label className="text-ink/55">{t.contact.rights}</Label>
         <Label className="text-ink/55">{t.contact.stack}</Label>
         <a href="#top" className="text-ink/75 transition-colors hover:text-firuzeh">

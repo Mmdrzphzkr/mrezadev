@@ -1,9 +1,9 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import carving from "@/assets/khorasan-carving.jpg";
-import { featuredNs, faNum, pad2, projects } from "@/data";
+import { featuredNs, faNum, pad2, projectScreenshot, projects } from "@/data";
 import { useLang } from "@/lib/i18n";
-import { GirihPlate, Label, SectionHead } from "@/lib/visuals";
+import { Label, SectionHead } from "@/lib/visuals";
 
 const featured = featuredNs.map((n) => projects.find((p) => p.n === n)!);
 
@@ -29,7 +29,7 @@ export default function Showcase() {
     <section
       ref={ref}
       id="showcase"
-      className="relative isolate overflow-hidden bg-lapis-deep px-5 py-20 md:px-10 md:py-28"
+      className="relative isolate overflow-hidden bg-lapis-deep px-5 py-12 md:px-10 md:py-16"
     >
       {/* ——— parallax Khorasani carving ——— */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -47,7 +47,7 @@ export default function Showcase() {
         intro={t.focus.intro}
       />
 
-      <div className="grid gap-10 md:grid-cols-12">
+      <div className="grid gap-8 md:grid-cols-12">
         {/* ——— lead case study ——— */}
         <motion.article
           variants={rise(0)}
@@ -59,11 +59,12 @@ export default function Showcase() {
           <a href={lead.url} target="_blank" rel="noreferrer" className="block">
             <div className="relative overflow-hidden ring-1 ring-ink/25">
               <div className="aspect-[16/10] overflow-hidden">
-                <GirihPlate
-                  seed={lead.n * 7 + 3}
-                  num={faNum(pad2(lead.n))}
-                  drawn
-                  className="h-full w-full transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
+                <img
+                  src={projectScreenshot(lead)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-lapis-deep/85 via-transparent to-transparent" />
@@ -116,15 +117,16 @@ export default function Showcase() {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.3 }}
-              className="group border-t border-ink/20 py-6 first:border-t-0 first:pt-0 md:py-7"
+              className="group border-t border-ink/20 py-5 first:border-t-0 first:pt-0 md:py-6"
             >
               <a href={p.url} target="_blank" rel="noreferrer" className="flex items-start gap-5">
                 <div className="h-24 w-32 shrink-0 overflow-hidden ring-1 ring-ink/25 sm:h-28 sm:w-40">
-                  <GirihPlate
-                    seed={p.n * 7 + 3}
-                    num={faNum(pad2(p.n))}
-                    drawn
-                    className="h-full w-full transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                  <img
+                    src={projectScreenshot(p)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
                   />
                 </div>
                 <div className="min-w-0">
@@ -145,7 +147,7 @@ export default function Showcase() {
         </div>
       </div>
 
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-ink/25 pt-5">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/25 pt-5">
         <Label className="text-ink/60">FULL ARCHIVE — 15 PROJECTS</Label>
         <a href="#work" className="text-ink/85 transition-colors duration-300 hover:text-firuzeh">
           <Label>{t.focus.archive} ↘</Label>

@@ -188,7 +188,10 @@ function Header() {
             </span>
           </a>
 
-          <nav className="hidden lg:block" aria-label="منوی اصلی">
+          <nav
+            className="hidden lg:block"
+            aria-label={lang === "fa" ? "منوی اصلی" : "Main navigation"}
+          >
             <ul className="m-0 flex list-none flex-wrap items-center justify-end gap-1.5 p-0">
               {navKeys.map((k) => (
                 <li key={k}>

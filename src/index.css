@@ -9,6 +9,7 @@
   --text-secondary: #595961;
   --text-tertiary: #86868b;
   --accent: #f95c4b;
+  --accent-text: #c93e32;
   --divider: rgba(0, 0, 0, 0.08);
   --divider-strong: rgba(0, 0, 0, 0.13);
   --focus: #f95c4b;
@@ -28,6 +29,7 @@
   --text-secondary: #94a3b8;
   --text-tertiary: #64748b;
   --accent: #f95c4b;
+  --accent-text: #ff806f;
   --divider: rgba(148, 163, 184, 0.2);
   --divider-strong: rgba(148, 163, 184, 0.34);
   --focus: #f95c4b;
@@ -42,6 +44,7 @@
   --text-secondary: #57534e;
   --text-tertiary: #a8a29e;
   --accent: #f95c4b;
+  --accent-text: #c93e32;
   --divider: rgba(28, 25, 23, 0.12);
   --divider-strong: rgba(28, 25, 23, 0.2);
   color-scheme: light;
@@ -54,17 +57,17 @@
   --color-sepia: var(--text-secondary);
   --color-lapis: var(--text);
   --color-lapis-deep: var(--bg-subtle);
-  --color-firuzeh: var(--accent);
-  --color-firuzeh-2: var(--accent);
-  --color-teal-deep: var(--accent);
-  --color-saffron: var(--accent);
-  --color-gold: var(--accent);
+  --color-firuzeh: var(--accent-text);
+  --color-firuzeh-2: var(--accent-text);
+  --color-teal-deep: var(--accent-text);
+  --color-saffron: var(--accent-text);
+  --color-gold: var(--accent-text);
 
   --font-sans: "Poppins", "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI",
     system-ui, sans-serif;
   --font-display: "Poppins", "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
-  --font-serif: "Poppins", "Vazirmatn", Georgia, serif;
+  --font-serif: Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -87,6 +90,13 @@
     overflow-x: hidden;
   }
 
+  :root[lang="fa"] body {
+    font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      system-ui, sans-serif;
+    line-height: 1.85;
+    letter-spacing: normal;
+  }
+
   #root {
     min-height: 100dvh;
     display: flex;
@@ -94,7 +104,7 @@
   }
 
   a {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration: none;
   }
 
@@ -141,10 +151,11 @@
   }
   :root[lang="fa"] .mono-label {
     font-family: "Vazirmatn", var(--font-mono);
-    letter-spacing: 0.04em;
+    letter-spacing: normal;
     text-transform: none;
     font-size: 0.8rem;
     font-weight: 600;
+    line-height: 1.6;
   }
 
   .dashed {
@@ -162,10 +173,23 @@
     letter-spacing: -0.036em;
     line-height: 1.22;
   }
+  :root[lang="fa"] .display {
+    line-height: 1.45;
+    letter-spacing: normal;
+  }
 
   .num {
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.045em;
+  }
+  :root[lang="fa"] .num {
+    letter-spacing: normal;
+  }
+}
+
+@layer utilities {
+  .bg-firuzeh {
+    background-color: var(--accent);
   }
 }
 

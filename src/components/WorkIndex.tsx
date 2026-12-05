@@ -1,6 +1,5 @@
-import { faNum, pad2, projects } from "@/data";
+import { projectScreenshot, projects } from "@/data";
 import { useLang } from "@/lib/i18n";
-import { GirihPlate } from "@/lib/visuals";
 
 export default function WorkIndex() {
   const { t, lang } = useLang();
@@ -31,13 +30,14 @@ export default function WorkIndex() {
               >
                 <div
                   className="relative overflow-hidden rounded-[clamp(14px,3.8vw,26px)] bg-paper-2"
-                  style={{ aspectRatio: "4 / 5" }}
+                  style={{ aspectRatio: "16 / 10" }}
                 >
-                  <GirihPlate
-                    seed={p.n * 7 + 3}
-                    num={faNum(pad2(p.n))}
-                    drawn
-                    className="h-full w-full transition-transform duration-[700ms] ease-out group-hover:scale-[1.06]"
+                  <img
+                    src={projectScreenshot(p)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.04]"
                   />
                   <span className="mono-label absolute top-3 start-3 rounded-full bg-paper/90 px-2.5 py-1 text-[9.5px] text-ink/70">
                     {p.fw}

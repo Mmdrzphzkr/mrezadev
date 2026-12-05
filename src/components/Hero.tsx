@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
-import CharacterScene from "./CharacterScene";
+import portrait from "@/assets/avatar-front.jpg";
 import { useLang } from "@/lib/i18n";
+import FeaturedProject from "./FeaturedProject";
 
 export default function Hero() {
   const { t, lang } = useLang();
@@ -44,11 +44,16 @@ export default function Hero() {
 
   return (
     <section id="top" className="w-full">
-      <div className="shell flex flex-col" style={{ minHeight: "clamp(32rem, 80vh, 44rem)" }}>
-        <div className="grid flex-1 items-center gap-y-12 py-9 md:grid-cols-[minmax(0,1fr)_minmax(17rem,28rem)] md:gap-x-[clamp(2.5rem,6vw,6rem)] md:py-12">
+      <div className="shell flex flex-col">
+        <div className="grid items-center gap-y-8 py-8 md:grid-cols-[minmax(0,1.1fr)_minmax(17rem,0.9fr)] md:gap-x-[clamp(2rem,5vw,4.5rem)] md:py-10">
           {/* ——— lead ——— */}
           <div className="min-w-0">
-            <div className="dashed mb-[clamp(2.1rem,3.6vw,2.9rem)] inline-flex min-h-[34px] max-w-full items-center gap-2 rounded-full py-1 pe-[0.95rem] ps-3 text-[0.78rem] font-medium">
+            <div className="mb-[clamp(2.1rem,3.6vw,2.9rem)] inline-flex min-h-[42px] max-w-full items-center gap-2 rounded-full border border-ink/10 bg-paper-2/80 py-1 pe-[0.95rem] ps-1.5 text-[0.78rem] font-medium shadow-sm">
+              <img
+                src={portrait}
+                alt=""
+                className="h-8 w-8 rounded-full border border-paper object-cover object-top"
+              />
               <span
                 className="pulse-dot h-2 w-2 shrink-0 rounded-full"
                 style={{ background: "radial-gradient(circle at 35% 30%,#ffb8a8,#f95c4b 70%)" }}
@@ -63,7 +68,7 @@ export default function Hero() {
               {words.map((w, i) => (
                 <span
                   key={`${w}-${i}`}
-                  className={`rise-in inline-block ${i >= quietFrom ? "text-ink/40" : ""}`}
+                  className={`rise-in inline-block ${i >= quietFrom ? "text-ink/60" : ""}`}
                   style={{ animationDelay: `${i * 32 + 80}ms` }}
                 >
                   {w}
@@ -102,23 +107,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ——— stage / tray ——— */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative grid min-w-0 justify-items-start md:justify-items-end"
-          >
-            <div className="dashed-soft relative w-full max-w-[28rem] overflow-hidden rounded-[50px] bg-gradient-to-b from-slate-50/60 to-white/80 p-2 sm:p-3">
-              <div className="h-[340px] w-full sm:h-[380px] md:h-[460px]">
-                <CharacterScene />
-              </div>
-              {/* mouse hint */}
-              <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.18em] text-black/25">
-                ← سر را دنبال موس می‌کند →
-              </p>
-            </div>
-          </motion.div>
+          <div className="min-w-0">
+            <FeaturedProject lang={lang} />
+          </div>
         </div>
 
         {/* ——— meta ——— */}
