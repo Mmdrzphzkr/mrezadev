@@ -223,7 +223,7 @@ export function Divider({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`flex items-center gap-4 px-5 py-6 md:px-10 md:py-8 ${className}`}
+      className={`flex items-center gap-4 px-5 py-4 md:px-10 md:py-5 ${className}`}
       aria-hidden="true"
     >
       <span className="hairline h-px flex-1" />
@@ -290,7 +290,7 @@ export function SectionHead({
   dark?: boolean;
 }) {
   return (
-    <header className="mb-10 md:mb-16">
+    <header className="mb-8 md:mb-10">
       <div
         className={`flex items-baseline gap-4 border-b pb-3 ${
           dark ? "border-ink/25" : "border-ink/20"
@@ -306,7 +306,7 @@ export function SectionHead({
           ◆
         </span>
       </div>
-      <div className="mt-6 grid gap-5 md:grid-cols-12">
+      <div className="mt-5 grid gap-5 md:grid-cols-12">
         <h2 className="text-[clamp(2rem,6vw,4.5rem)] font-black leading-[0.98] tracking-tight text-ink md:col-span-7">
           {title}
         </h2>

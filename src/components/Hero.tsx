@@ -24,25 +24,16 @@ const fadeUp = {
 function Rosette() {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div className="absolute -inset-[9%]">
-        <svg viewBox="0 0 400 400" fill="none" className="spin-slow h-full w-full opacity-45">
-          <circle cx="200" cy="200" r="194" stroke="#20b8b0" strokeWidth="0.7" opacity="0.5" />
-          <path d={starPath(200, 200, 178)} stroke="#20b8b0" strokeWidth="0.8" opacity="0.55" />
-          <path d="M200 6 V394 M6 200 H394" stroke="#f5f0e6" strokeWidth="0.5" opacity="0.16" />
+      <div className="absolute -inset-[7%]">
+        <svg viewBox="0 0 400 400" fill="none" className="spin-slow h-full w-full opacity-35">
+          <circle cx="200" cy="200" r="194" stroke="#20b8b0" strokeWidth="0.7" opacity="0.55" />
+          <circle cx="200" cy="200" r="178" stroke="#f5f0e6" strokeWidth="0.5" strokeDasharray="1 9" opacity="0.35" />
         </svg>
       </div>
-      <div className="absolute inset-[8%]">
-        <svg viewBox="0 0 400 400" fill="none" className="spin-slow-rev h-full w-full opacity-50">
-          <circle
-            cx="200"
-            cy="200"
-            r="150"
-            stroke="#c5a15b"
-            strokeWidth="0.8"
-            strokeDasharray="3 9"
-          />
-          <path d={starPath(200, 200, 124)} stroke="#2fd3c7" strokeWidth="0.8" opacity="0.45" />
-          <path d={starPath(200, 200, 74, 4, 0.5)} stroke="#c5a15b" strokeWidth="0.8" opacity="0.5" />
+      <div className="absolute inset-[16%]">
+        <svg viewBox="0 0 400 400" fill="none" className="spin-slow-rev h-full w-full opacity-45">
+          <circle cx="200" cy="200" r="150" stroke="#c5a15b" strokeWidth="0.8" strokeDasharray="2 12" />
+          <path d={starPath(200, 200, 82, 4, 0.5)} stroke="#c5a15b" strokeWidth="0.7" opacity="0.48" />
         </svg>
       </div>
     </div>
@@ -59,7 +50,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-5 pb-7 pt-24 md:px-10 md:pt-28"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-5 pb-6 pt-20 md:px-10 md:pt-20"
     >
       {/* ——— atmospheric plate ——— */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -70,7 +61,7 @@ export default function Hero() {
           className="h-full w-full object-cover opacity-75"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-paper via-paper/50 to-paper" />
-        <GirihField id="hero-field" className="absolute inset-0" opacity={0.09} />
+        <GirihField id="hero-field" className="absolute inset-0" opacity={0.025} />
       </div>
 
       {/* ——— eyebrow ——— */}
@@ -79,7 +70,7 @@ export default function Hero() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/20 pb-4"
+        className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/20 pb-3"
       >
         <Label className="text-sepia">{t.hero.eyebrow}</Label>
         <span className="flex items-center gap-2.5">
@@ -92,8 +83,8 @@ export default function Hero() {
       </motion.div>
 
       {/* ——— signature row: type ∕ gemstone ——— */}
-      <div className="relative flex flex-col-reverse items-center gap-6 py-8 md:flex-row md:justify-between md:gap-4 md:py-10">
-        <div className="relative z-10 w-full md:w-[58%]">
+      <div className="relative flex flex-col-reverse items-center gap-3 py-5 md:flex-row md:justify-between md:gap-0 md:py-4">
+        <div className="relative z-10 w-full md:w-[54%]">
           <h1>
             <span className="block overflow-hidden pb-[0.06em]">
               <motion.span
@@ -124,7 +115,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            className={`mt-4 text-sepia ${
+            className={`mt-3 text-sepia ${
               lang === "fa"
                 ? "font-mono text-[11px] uppercase tracking-[0.34em] sm:text-xs"
                 : "text-lg font-bold tracking-wide sm:text-xl"
@@ -138,7 +129,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3"
+            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3"
           >
             <span className="text-xl font-black text-firuzeh sm:text-3xl">{t.hero.role}</span>
             <span className="hidden h-px w-20 bg-gold sm:block" />
@@ -150,7 +141,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            className={`mt-6 max-w-2xl leading-8 text-sepia ${
+            className={`mt-4 max-w-2xl leading-8 text-sepia ${
               lang === "en"
                 ? "font-serif text-[clamp(1.05rem,2vw,1.5rem)] italic"
                 : "text-[clamp(0.95rem,1.7vw,1.15rem)]"
@@ -165,10 +156,15 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.86 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative h-[300px] w-full max-w-[420px] shrink-0 sm:h-[360px] md:-ms-14 md:h-[540px] md:w-[46%] md:max-w-none"
+          className="relative h-[330px] w-full max-w-[460px] shrink-0 sm:h-[390px] md:-ms-6 md:h-[400px] md:w-[48%] md:max-w-none"
         >
           <Rosette />
           <Gem />
+          <div className="pointer-events-none absolute inset-x-0 bottom-5 flex items-center justify-between px-3 sm:px-7">
+            <Label className="text-ink/55">NISHAPUR · 01</Label>
+            <span className="h-px w-12 bg-gradient-to-l from-gold/70 to-transparent" />
+            <Label className="text-ink/55">TURQUOISE</Label>
+          </div>
         </motion.div>
       </div>
 
@@ -178,7 +174,7 @@ export default function Hero() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        className="mt-auto grid grid-cols-2 gap-x-6 gap-y-6 border-t border-ink/20 pt-6 md:grid-cols-4"
+        className="mt-auto grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/20 pt-4 md:grid-cols-4"
       >
         {t.hero.stats.map((s, i) => (
           <div
@@ -186,7 +182,7 @@ export default function Hero() {
             className={i < t.hero.stats.length - 1 ? "md:border-e md:border-ink/15 md:pe-6" : "md:pe-6"}
           >
             <Label className="text-saffron">{s.label}</Label>
-            <div className="mt-2 truncate text-lg font-black text-ink sm:text-2xl">
+            <div className="mt-1.5 truncate text-lg font-black text-ink sm:text-2xl">
               {s.big[lang]}
             </div>
             <div className="mt-1 text-[13px] leading-6 text-sepia">{s.sub[lang]}</div>
@@ -194,7 +190,7 @@ export default function Hero() {
         ))}
       </motion.div>
 
-      <div className="mt-6 flex items-center justify-between">
+      <div className="mt-4 flex items-center justify-between">
         <Label className="text-ink/55">{t.hero.scroll} ↓</Label>
         <Label className="text-ink/55">{t.hero.works}</Label>
       </div>

@@ -158,16 +158,12 @@ function Env() {
   return null;
 }
 
-type Pt = { current: { x: number; y: number } };
-
 function Stone({
   animate,
   mobile,
-  pointer,
 }: {
   animate: boolean;
   mobile: boolean;
-  pointer: Pt;
 }) {
   const ref = useRef<THREE.Mesh>(null);
   const stone = useMemo(makeStoneGeometry, []);
@@ -180,17 +176,18 @@ function Stone({
     const mesh = ref.current;
     if (!mesh || !animate) return;
     const t = state.clock.elapsedTime;
-    const px = pointer.current.x;
-    const py = pointer.current.y;
+    const px = state.pointer.x;
+    const py = state.pointer.y;
 
     mesh.rotation.y += delta * 0.16;
     mesh.rotation.x = THREE.MathUtils.lerp(
       mesh.rotation.x,
-      -py * 0.4 + Math.sin(t * 0.55) * 0.07,
-      0.06,
+      0.18 - py * 0.24 + Math.sin(t * 0.55) * 0.06,
+      0.045,
     );
+    mesh.rotation.y = THREE.MathUtils.lerp(mesh.rotation.y, 0.3 + px * 0.28 + t * 0.16, 0.045);
     mesh.position.y = Math.sin(t * 0.85) * 0.13;
-    mesh.position.x = THREE.MathUtils.lerp(mesh.position.x, px * 0.3, 0.05);
+    mesh.position.x = THREE.MathUtils.lerp(mesh.position.x, px * 0.16, 0.045);
   });
 
   return (
@@ -198,15 +195,15 @@ function Stone({
       ref={ref}
       geometry={stone}
       rotation={[0.18, mobile ? 0.6 : 0.3, 0.08]}
-      scale={mobile ? 1.05 : 1.3}
+      scale={mobile ? 1.08 : 1.42}
     >
       <meshPhysicalMaterial
         map={tex ?? undefined}
-        roughness={0.44}
-        metalness={0.03}
-        clearcoat={0.9}
-        clearcoatRoughness={0.3}
-        sheen={0.5}
+        roughness={0.3}
+        metalness={0.08}
+        clearcoat={1}
+        clearcoatRoughness={0.18}
+        sheen={0.35}
         sheenColor="#2fd3c7"
         envMapIntensity={1.5}
         flatShading
@@ -280,11 +277,9 @@ function Rings({ animate }: { animate: boolean }) {
 function Rig({
   animate,
   mobile,
-  pointer,
 }: {
   animate: boolean;
   mobile: boolean;
-  pointer: Pt;
 }) {
   return (
     <>
@@ -294,7 +289,7 @@ function Rig({
       <directionalLight position={[-6, -1, 3]} intensity={2.1} color="#20b8b0" />
       <directionalLight position={[2, -4, -5]} intensity={1.2} color="#c5a15b" />
       <pointLight position={[0, 0, 3.4]} intensity={14} distance={9} color="#2fd3c7" />
-      <Stone animate={animate} mobile={mobile} pointer={pointer} />
+      <Stone animate={animate} mobile={mobile} />
       <Dust animate={animate} mobile={mobile} />
       <Rings animate={animate} />
     </>
@@ -322,7 +317,6 @@ export default function Gem() {
   const reduce = useReducedMotion();
   const [ok, setOk] = useState(true);
   const [mobile, setMobile] = useState(false);
-  const pointer = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     try {
@@ -336,15 +330,8 @@ export default function Gem() {
     apply();
     mq.addEventListener("change", apply);
 
-    const move = (e: PointerEvent) => {
-      pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointer.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-
     return () => {
       mq.removeEventListener("change", apply);
-      window.removeEventListener("pointermove", move);
     };
   }, []);
 
@@ -363,14 +350,14 @@ export default function Gem() {
       />
       <Canvas
         dpr={mobile ? [1, 1.35] : [1, 1.8]}
-        camera={{ position: [0, 0, mobile ? 5 : 4.4], fov: 34 }}
+        camera={{ position: [0, 0, mobile ? 5.2 : 5.4], fov: 34 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.08;
         }}
       >
-        <Rig animate={animate} mobile={mobile} pointer={pointer} />
+        <Rig animate={animate} mobile={mobile} />
       </Canvas>
     </div>
   );

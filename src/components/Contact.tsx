@@ -22,7 +22,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative isolate overflow-hidden px-5 py-20 md:px-10 md:py-28">
+    <section id="contact" className="relative isolate overflow-hidden px-5 py-16 md:px-10 md:py-20">
       {/* atmospheric turquoise lighting */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
@@ -40,7 +40,7 @@ export default function Contact() {
         intro={t.contact.intro}
       />
 
-      <div className="grid items-end gap-12 md:grid-cols-12">
+      <div className="grid items-end gap-8 md:grid-cols-12">
         <motion.div
           initial={{ opacity: 0, y: 34 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +70,7 @@ export default function Contact() {
             {copied ? t.contact.copied : t.contact.copyHint}
           </span>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
             <a href="tel:+989377707519" className="group block">
               <Label className="text-saffron">{t.contact.phone}</Label>
               <div className="mt-2 text-lg font-bold text-ink transition-colors group-hover:text-firuzeh sm:text-xl">
@@ -83,7 +83,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`mailto:${EMAIL}`}
               className="border border-firuzeh bg-firuzeh px-6 py-3 text-sm font-black text-[#06171a] transition-all duration-300 hover:bg-transparent hover:text-firuzeh"
@@ -129,7 +129,7 @@ export default function Contact() {
         </motion.figure>
       </div>
 
-      <footer className="mt-16 flex flex-col gap-4 border-t border-ink/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-12 flex flex-col gap-4 border-t border-ink/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <Label className="text-ink/65">{t.contact.rights}</Label>
         <Label className="text-ink/65">{t.contact.stack}</Label>
         <a href="#top" className="text-ink/85 transition-colors hover:text-firuzeh">

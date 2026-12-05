@@ -41,12 +41,12 @@ export default function WorkIndex() {
   const current = active === null ? null : projects[active];
 
   return (
-    <section id="work" className="relative px-5 py-20 md:px-10 md:py-28">
+    <section id="work" className="relative px-5 py-16 md:px-10 md:py-20">
       <SectionHead code={t.work.code} label={t.work.label} title={t.work.title} intro={t.work.intro} />
 
       <div className="flex gap-10" onPointerMove={onMove} onPointerLeave={() => setActive(null)}>
         {/* ——— sticky index rail ——— */}
-        <aside className="sticky top-28 hidden h-[20rem] w-48 shrink-0 flex-col justify-between self-start border-e border-ink/20 pe-6 lg:flex">
+        <aside className="sticky top-28 hidden h-[17rem] w-48 shrink-0 flex-col justify-between self-start border-e border-ink/20 pe-6 lg:flex">
           <Label className="text-saffron">{t.work.rail}</Label>
 
           <motion.div
